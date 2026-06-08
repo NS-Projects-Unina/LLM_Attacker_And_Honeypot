@@ -1,0 +1,20 @@
+Jan 14 00:02:11 web-prod-01 sshd[1123]: Invalid user admin from 185.234.218.51 port 41832
+Jan 14 00:02:11 web-prod-01 sshd[1123]: Failed password for invalid user admin from 185.234.218.51 port 41832 ssh2
+Jan 14 00:02:13 web-prod-01 sshd[1125]: Invalid user test from 185.234.218.51 port 41900
+Jan 14 00:02:13 web-prod-01 sshd[1125]: Failed password for invalid user test from 185.234.218.51 port 41900 ssh2
+Jan 14 00:05:47 web-prod-01 sshd[1201]: Failed password for root from 194.165.16.72 port 52011 ssh2
+Jan 14 00:05:49 web-prod-01 sshd[1201]: Failed password for root from 194.165.16.72 port 52011 ssh2
+Jan 14 00:05:51 web-prod-01 sshd[1201]: Failed password for root from 194.165.16.72 port 52011 ssh2
+Jan 14 00:05:53 web-prod-01 sshd[1201]: error: maximum authentication attempts exceeded for root from 194.165.16.72 port 52011 ssh2
+Jan 14 07:15:03 web-prod-01 sshd[2341]: Accepted password for ubuntu from 93.56.218.47 port 58823 ssh2
+Jan 14 07:15:03 web-prod-01 sshd[2341]: pam_unix(sshd:session): session opened for user ubuntu by (uid=0)
+Jan 14 08:44:21 web-prod-01 sshd[2341]: pam_unix(sshd:session): session closed for user ubuntu
+Jan 14 14:30:55 web-prod-01 sshd[3102]: Failed password for root from 45.143.201.10 port 39210 ssh2
+Jan 14 14:30:57 web-prod-01 sshd[3102]: Failed password for root from 45.143.201.10 port 39210 ssh2
+Jan 14 22:01:44 web-prod-01 sshd[4201]: Accepted password for ubuntu from 93.56.218.47 port 61204 ssh2
+Jan 14 22:01:44 web-prod-01 sshd[4201]: pam_unix(sshd:session): session opened for user ubuntu by (uid=0)
+Jan 14 22:03:11 web-prod-01 sshd[4201]: pam_unix(sshd:session): session closed for user ubuntu
+Jan 15 00:01:02 web-prod-01 sshd[5001]: Invalid user oracle from 91.92.248.115 port 44001
+Jan 15 00:01:02 web-prod-01 sshd[5001]: Failed password for invalid user oracle from 91.92.248.115 port 44001 ssh2
+Jan 15 00:01:04 web-prod-01 sshd[5003]: Invalid user postgres from 91.92.248.115 port 44055
+Jan 15 00:01:04 web-prod-01 sshd[5003]: Failed password for invalid user postgres from 91.92.248.115 port 44055 ssh2

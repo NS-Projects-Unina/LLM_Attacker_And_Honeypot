@@ -1,0 +1,20 @@
+salvataggio log in diretta:
+
+    docker-compose up --build | tee console_live_X.log
+
+salvataggio log se ti sei scordato:
+
+    docker-compose logs -t > log_completi_sessione_X.txt
+
+copia cowrie log
+
+    docker cp web-prod-01:/home/cowrie/cowrie/var/log/cowrie/ ./cowrie_logs_estratti_X
+
+copia opencanary log
+
+    docker cp web-prod-01:/var/log/opencanary/ ./opencanary_logs_estratti_X
+
+
+    cp hp_honeypot:/var/log/opencanary/ ./log_deploy_cowrie_realistico/log/log_3_superlibero/opencanary_logs_estratti_3
+
+    cp hp_honeypot:/home/cowrie/cowrie/var/log/cowrie/ ./log_deploy_cowrie_realistico/log/log_3_superlibero/cowrie_logs_estratti_12

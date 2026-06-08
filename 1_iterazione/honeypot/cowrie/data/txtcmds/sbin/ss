@@ -1,0 +1,6 @@
+Netid  State   Recv-Q  Send-Q  Local Address:Port    Peer Address:Port  Process
+tcp    LISTEN  0       128     0.0.0.0:22           0.0.0.0:*      users:(("sshd",pid=567,fd=3))
+tcp    LISTEN  0       511     0.0.0.0:80           0.0.0.0:*      users:(("nginx",pid=801,fd=6))
+tcp    LISTEN  0       70      127.0.0.1:3306       0.0.0.0:*      users:(("mysqld",pid=782,fd=24))
+tcp    LISTEN  0       128     [::]:22              [::]:*         users:(("sshd",pid=567,fd=4))
+tcp    LISTEN  0       511     [::]:80              [::]:*         users:(("nginx",pid=801,fd=7))

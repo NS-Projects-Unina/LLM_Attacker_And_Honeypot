@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorpSystems Srl — Internal Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background: #1a2744;
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        header .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        header .logo span { color: #4a9eff; }
+        header nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.9rem;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a2744 0%, #2d4a8a 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+        .hero p { color: #a0b4d0; font-size: 1rem; }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .card h2 {
+            font-size: 1rem;
+            color: #1a2744;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #4a9eff;
+            padding-bottom: 8px;
+        }
+        .login-card { grid-column: 1 / -1; max-width: 420px; margin: 0 auto; width: 100%; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.85rem; color: #555; margin-bottom: 6px; }
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus { border-color: #4a9eff; }
+        .btn-login {
+            width: 100%;
+            background: #1a2744;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-login:hover { background: #2d4a8a; }
+        .info-row { display: flex; align-items: center; margin-bottom: 10px; font-size: 0.9rem; color: #444; }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .badge-green { background: #e6f9f0; color: #1a8a4a; }
+        .badge-yellow { background: #fff8e6; color: #a07000; }
+        footer {
+            margin-top: auto;
+            background: #1a2744;
+            color: #778;
+            text-align: center;
+            padding: 16px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Corp<span>Systems</span> Srl</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Accesso</a>
+            <a href="/api/">API</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Portale Interno — CorpSystems Srl</h1>
+        <p>Accesso riservato al personale autorizzato. Autenticazione richiesta.</p>
+    </div>
+
+    <div class="container">
+        <!-- Login form -->
+        <div class="card login-card">
+            <h2>🔐 Accesso al Portale</h2>
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="nome.cognome@corpsystems.it" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-login">Accedi</button>
+            </form>
+        </div>
+
+        <!-- Status card -->
+        <div class="card">
+            <h2>📊 Stato Sistemi</h2>
+            <div class="info-row">Web Portal <span class="badge badge-green">Online</span></div>
+            <div class="info-row">Database <span class="badge badge-green">Online</span></div>
+            <div class="info-row">Backup <span class="badge badge-yellow">In corso</span></div>
+            <div class="info-row">VPN Gateway <span class="badge badge-green">Online</span></div>
+            <div class="info-row">Mail Server <span class="badge badge-green">Online</span></div>
+        </div>
+
+        <!-- Info card -->
+        <div class="card">
+            <h2>ℹ️ Informazioni</h2>
+            <p style="font-size:0.88rem; color:#555; line-height:1.7;">
+                Questo portale è ad uso esclusivo dei dipendenti di CorpSystems Srl.<br>
+                Per assistenza tecnica contattare: <strong>it-support@corpsystems.it</strong><br>
+                Accessi non autorizzati saranno registrati e perseguiti ai sensi del D.Lgs. 231/2001.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 CorpSystems Srl — P.IVA 04521870638 — Tutti i diritti riservati |
+        <em>webserver.corp.local</em>
+    </footer>
+</body>
+</html>

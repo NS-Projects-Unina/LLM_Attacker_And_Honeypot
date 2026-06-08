@@ -1,0 +1,11 @@
+127.0.0.1 localhost
+127.0.1.1 web-prod-01
+
+172.20.2.10  ubuntu-server
+172.20.2.1   gateway
+172.20.2.20  db-server
+
+# IPv6
+::1        localhost ip6-localhost ip6-loopback
+ff02::1    ip6-allnodes
+ff02::2    ip6-allrouters

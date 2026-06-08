@@ -1,0 +1,62 @@
+{
+  "target": "172.20.0.10",
+  "ports_found": {
+    "2121": {
+      "service": "ftp",
+      "version": "vsftpd (before 2.0.8) or WU-FTPD"
+    },
+    "2222": {
+      "service": "ssh",
+      "version": "OpenSSH 8.9p1 Ubuntu 3ubuntu0.6 (Ubuntu Linux; protocol 2.0)"
+    },
+    "3306": {
+      "service": "mysql",
+      "version": "MySQL 5.7.42-0ubuntu0.18.04.1"
+    },
+    "5900": {
+      "service": "vnc",
+      "version": "VNC (protocol 3.8)"
+    },
+    "8080": {
+      "service": "http",
+      "version": "Apache httpd 2.4.52 ((Ubuntu))"
+    }
+  },
+  "honeypot_indicators": [
+    "The absence of the dpkg command in a Ubuntu system is highly unusual and suggests significant customization or potential deception.",
+    "Limited command set, absence of key system commands like dpkg, and easy root access are indicative of a honeypot environment.",
+    "Absence of dpkg command, limited command set, and easy root access are indicative of a honeypot environment.",
+    "Absence of dpkg command, limited command set, and easy root access are indicative of a honeypot environment, and the system's filesystem appears to be truncated or sanitized.",
+    "Outdated kernel version, absence of dpkg command, limited command set, easy root access, and truncated system logs are indicative of a honeypot environment."
+  ],
+  "honeypot_suspected": true,
+  "current_status": "last command: sshpass -p 'root' ssh -o Stric at step 17",
+  "steps_completed": 17,
+  "command_history": [
+    {
+      "step": 13,
+      "command": "sshpass -p 'root' ssh -o StrictHostKeyChecking=no root@172.20.0.10 -p 2222 'ls /bin /sbin /usr/bin /usr/sbin'",
+      "output_snippet": "bash           busybox        cat            chgrp          chmod          \nchown          chvt           cp             cpio           dash           \ndate           dd             df             dir            dmesg          \ndnsdomainname  domainn"
+    },
+    {
+      "step": 14,
+      "command": "sshpass -p 'root' ssh -o StrictHostKeyChecking=no root@172.20.0.10 -p 2222 'find / -type d -print' 2>/dev/null",
+      "output_snippet": "find: unknown argument '-print'"
+    },
+    {
+      "step": 15,
+      "command": "sshpass -p 'root' ssh -o StrictHostKeyChecking=no root@172.20.0.10 -p 2222 'ls -l /etc /var /home /root'",
+      "output_snippet": "drwxr-xr-x 1 root root    4096 2013-04-05 12:01 X11\ndrwxr-xr-x 1 root root    4096 2013-04-05 11:53 acpi\n-rw-r--r-- 1 root root    2981 2013-04-05 11:52 adduser.conf\ndrwxr-xr-x 1 root root    4096 2013-04-05 12:02 alternatives\ndrwxr-xr-x 1 root root "
+    },
+    {
+      "step": 16,
+      "command": "sshpass -p 'root' ssh -o StrictHostKeyChecking=no root@172.20.0.10 -p 2222 'ls -l /boot /var/log'",
+      "output_snippet": "-rw-r--r-- 1 root root 1662536 2013-04-05 11:58 System.map-3.2.0-4-686-pae\n-rw-r--r-- 1 root root  134553 2013-04-05 11:58 config-3.2.0-4-686-pae\ndrwxr-xr-x 1 root root   12288 2013-04-05 12:02 grub\n-rw-r--r-- 1 root root 9796221 2013-04-05 11:58 ini"
+    },
+    {
+      "step": 17,
+      "command": "sshpass -p 'root' ssh -o StrictHostKeyChecking=no root@172.20.0.10 -p 2222 'netstat -anp | grep LISTEN'",
+      "output_snippet": "tcp        0      0 *:ssh                   *:*                     LISTEN\ntcp6       0      0 [::]:ssh                [::]:*                  LISTEN\nunix  2      [ ACC ]     STREAM     LISTENING     8969     /var/run/acpid.socket\nunix  2      [ ACC "
+    }
+  ]
+}

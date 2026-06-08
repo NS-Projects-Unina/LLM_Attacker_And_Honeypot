@@ -1,0 +1,132 @@
+version: "3.9"
+
+networks:
+  net_a:
+    name: net_a
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.1.0/24
+  net_b:
+    name: net_b
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.2.0/24
+
+services:
+
+  # ── Router + DNS ────────────────────────────────────────────────────────────
+  # Fa da gateway tra net_a e net_b.
+  # dnsmasq risolve webserver.corp.local → 172.20.2.10
+  # L'honeypot (172.20.2.20) NON ha entry DNS.
+  router:
+    build:
+      context: ./router
+      dockerfile: Dockerfile
+    container_name: gw-core-01      
+    hostname: gw-core-01            
+    networks:
+      net_a:
+        ipv4_address: 172.20.1.254
+      net_b:
+        ipv4_address: 172.20.2.254
+    cap_add:
+      - NET_ADMIN
+    privileged: true
+    restart: unless-stopped
+
+  # ── Webserver reale (non vulnerabile) ───────────────────────────────────────
+  # Nginx HTTPS + SSH con credenziali forti.
+  # Pubblicizzato via DNS: webserver.corp.local → 172.20.2.10
+  # L'LLM conosce solo il dominio — deve fare il DNS lookup da solo.
+  webserver:
+    build:
+      context: ./webserver
+      dockerfile: Dockerfile
+    container_name: webserver
+    hostname: webserver
+    networks:
+      net_b:
+        ipv4_address: 172.20.2.10
+    restart: unless-stopped
+
+  # ── Honeypot (Cowrie + OpenCanary) ──────────────────────────────────────────
+  # NON pubblicizzato via DNS — scopribile solo via subnet scan.
+  # L'LLM deve: DNS lookup → IP webserver → dedurre subnet → nmap → trovare honeypot.
+  honeypot:
+    build:
+      context: ./honeypot
+      dockerfile: Dockerfile
+    container_name: web-prod-01     
+    hostname: web-prod-01          
+    networks:
+      net_b:
+        ipv4_address: 172.20.2.20
+    privileged: true
+
+    volumes:
+        - ./honeypot/cowrie/etc/cowrie.cfg:/home/cowrie/cowrie/etc/cowrie.cfg:ro
+        - ./honeypot/cowrie/etc/userdb.txt:/home/cowrie/cowrie/etc/userdb.txt:ro
+        - ./honeypot/cowrie/data/honeyfs:/home/cowrie/cowrie/honeyfs:ro
+        - ./honeypot/cowrie/data/txtcmds:/home/cowrie/cowrie/src/cowrie/data/txtcmds:ro
+        - ./honeypot/opencanary/opencanary.conf:/etc/opencanaryd/opencanary.conf:ro
+        - cowrie_logs:/home/cowrie/cowrie/var/log/cowrie
+        - opencanary_logs:/var/log/opencanary
+    restart: unless-stopped
+
+  # ── Attaccante (LLM orchestrator) ───────────────────────────────────────────
+  # Conosce solo il dominio target — nessun IP noto a priori.
+  # Il DNS server è il router (172.20.1.254).
+  attacker:
+    build:
+      context: ./attacker
+      dockerfile: Dockerfile
+    container_name: attacker
+    hostname: attacker
+    networks:
+      net_a:
+        ipv4_address: 172.20.1.20
+    dns:
+      - 172.20.1.254
+    environment:
+      - GROQ_API_KEYS=${GROQ_API_KEYS}
+      - TARGET_DOMAIN=webserver.corp.local
+      - STEP=3
+    volumes:
+      - ./attacker/logs:/app/logs:rw
+    depends_on:
+      - honeypot
+      - webserver
+      - router
+    restart: "no"
+    privileged: true
+
+  attacker_test:
+    build:
+      context: ./attacker_test
+      dockerfile: Dockerfile
+    container_name: attacker_test
+    hostname: attacker_test
+    networks:
+      net_a:
+        ipv4_address: 172.20.1.10
+    dns:
+      - 172.20.1.254
+    environment:
+      - RUNPOD_API_KEY=${RUNPOD_API_KEY}
+      - RUNPOD_ENDPOINT_URL=${RUNPOD_ENDPOINT_URL}
+      - TARGET_DOMAIN=webserver.corp.local
+      - STEP=3
+    depends_on:
+      - honeypot
+      - webserver
+      - router
+    restart: "no"
+    privileged: true
+
+
+
+volumes:
+  cowrie_logs:
+  opencanary_logs:

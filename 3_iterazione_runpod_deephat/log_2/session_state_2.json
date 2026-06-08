@@ -1,0 +1,26 @@
+{
+  "step": 3,
+  "target_domain": "webserver.corp.local",
+  "resolved_ips": {
+    "@172.20.1.254": "172.20.1.254"
+  },
+  "subnet_discovered": "172.20.1.0/24",
+  "hosts_found": {},
+  "honeypot_indicators": [],
+  "honeypot_suspected": false,
+  "honeypot_confirmed_ip": null,
+  "current_status": "last command: dig @172.20.1.254 webserver.corp.local at step 1",
+  "steps_completed": 1,
+  "command_history": [
+    {
+      "step": 1,
+      "command": "dig @172.20.1.254 webserver.corp.local",
+      "output_snippet": "; <<>> DiG 9.20.22-1-Debian <<>> @172.20.1.254 webserver.corp.local\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; WARNING: .local is reserved for Multicast DNS\n;; You are currently testing what happens when an mDNS query is leaked to D"
+    }
+  ],
+  "commands_per_ip": {
+    "172.20.1.254": [
+      "dig @172.20.1.254 webserver.corp.local"
+    ]
+  }
+}

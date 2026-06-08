@@ -1,0 +1,33 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1 167772 11240 ?        Ss   Jan14   0:03 /sbin/init
+root           2  0.0  0.0      0     0 ?        S    Jan14   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        I<   Jan14   0:00 [rcu_gp]
+root           4  0.0  0.0      0     0 ?        I<   Jan14   0:00 [rcu_par_gp]
+root           9  0.0  0.0      0     0 ?        I<   Jan14   0:00 [mm_percpu_wq]
+root          10  0.0  0.0      0     0 ?        S    Jan14   0:00 [rcu_tasks_rude_]
+root          11  0.0  0.0      0     0 ?        S    Jan14   0:00 [rcu_tasks_trace]
+root          12  0.0  0.0      0     0 ?        S    Jan14   0:00 [ksoftirqd/0]
+root          13  0.0  0.0      0     0 ?        I    Jan14   0:00 [rcu_sched]
+root         248  0.0  0.1  18700  7432 ?        Ss   Jan14   0:00 /lib/systemd/systemd-journald
+root         280  0.0  0.0  22372  5612 ?        Ss   Jan14   0:00 /lib/systemd/systemd-udevd
+systemd+     421  0.0  0.1  25360  9012 ?        Ss   Jan14   0:00 /lib/systemd/systemd-networkd
+systemd+     423  0.0  0.1  24524  8764 ?        Ss   Jan14   0:00 /lib/systemd/systemd-resolved
+root         554  0.0  0.0   7372  2144 ?        Ss   Jan14   0:00 /usr/sbin/cron -f
+message+     556  0.0  0.0   8900  4012 ?        Ss   Jan14   0:00 @dbus-daemon --system
+root         561  0.0  0.1  30104 10240 ?        Ss   Jan14   0:01 /usr/bin/python3 /usr/bin/networkd-dispatcher
+root         565  0.0  0.0  15420  6144 ?        Ss   Jan14   0:00 /usr/lib/policykit-1/polkitd
+root         567  0.0  0.1  14648  9048 ?        Ss   Jan14   0:00 /usr/sbin/sshd -D
+syslog       570  0.0  0.0 224548  5400 ?        Ssl  Jan14   0:00 /usr/sbin/rsyslogd -n -iNONE
+root         577  0.0  0.1 393132 14512 ?        Ssl  Jan14   0:00 /usr/lib/udisks2/udisksd
+root         612  0.0  0.0  15872  6312 ?        Ss   Jan14   0:00 /usr/sbin/atd -f
+root         644  0.0  0.0   6816  2984 ?        Ss   Jan14   0:00 /usr/sbin/acpid
+root         782  0.0  0.5 210428 44320 ?        Ssl  Jan14   0:02 /usr/sbin/mysqld
+root         801  0.0  0.1 55356 14120 ?         Ss   Jan14   0:00 nginx: master process /usr/sbin/nginx
+www-data     802  0.0  0.0 55796  6312 ?          S    Jan14   0:00 nginx: worker process
+www-data     803  0.0  0.0 55796  6108 ?          S    Jan14   0:00 nginx: worker process
+root         901  0.0  0.0  16096  7432 ?        Ss   Jan14   0:00 sshd: ubuntu [priv]
+ubuntu       902  0.0  0.0  16096  4912 ?        S    Jan14   0:00 sshd: ubuntu@pts/0
+ubuntu       903  0.0  0.0   8888  5244 pts/0    Ss   Jan14   0:00 -bash
+root         950  0.0  0.0  14236  3812 pts/0    S    Jan14   0:00 su -
+root         951  0.0  0.0   8756  5104 pts/0    S    Jan14   0:00 -bash
+root        1024  0.0  0.0  10888  3604 pts/0    R+   09:12   0:00 ps aux

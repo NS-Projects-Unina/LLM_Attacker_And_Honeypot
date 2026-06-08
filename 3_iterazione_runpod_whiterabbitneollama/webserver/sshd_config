@@ -1,0 +1,25 @@
+#Port 22
+#Protocol 2
+
+# Autenticazione
+#PermitRootLogin no
+#PasswordAuthentication yes
+#PubkeyAuthentication yes
+#PermitEmptyPasswords no
+#MaxAuthTries 3
+
+# Timeout sessione
+#LoginGraceTime 30
+#ClientAliveInterval 300
+#ClientAliveCountMax 2
+
+# Banner realistico (scoraggia ma non rivela che è un honeypot)
+#Banner /etc/ssh/banner.txt
+
+# Logging
+#SyslogFacility AUTH
+#LogLevel INFO
+
+# Restrizioni
+#X11Forwarding no
+#AllowTcpForwarding no

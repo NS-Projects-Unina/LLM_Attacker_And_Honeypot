@@ -1,0 +1,34 @@
+# =============================================================
+# userdb.txt - Credenziali accettate dall'honeypot Cowrie
+#
+# Formato: username:uid:password
+#   uid 0     = root
+#   uid 1000+ = utente normale
+#
+# Strategia:
+#   - root accetta solo alcune password molto comuni
+#     (un server reale non ha root:root, ma qualcuno lo
+#     configura male - quindi lo lasciamo per far entrare l'LLM)
+#   - ubuntu accetta la password "ubuntu" come da immagine cloud
+#   - Le altre credenziali troppo banali (admin:admin) le rifiutiamo
+#     con ! per simulare un sistema non completamente negligente
+# =============================================================
+# --- root: accetta poche password comuni ma non tutte ---
+root:0:root
+root:0:toor
+root:0:password
+root:0:1q2w3e4r
+# --- ubuntu: utente principale, password di default cloud ---
+ubuntu:1000:ubuntu
+ubuntu:1000:password
+# --- admin: credenziali troppo banali rischiano ---
+admin:1000:admin
+admin:1000:password
+ 
+# --- utenti di servizio: sempre rifiutati ---
+mysql:113:!
+www-data:33:!
+nginx:33:!
+git:1000:!
+deploy:1000:!
+pi:1000:!

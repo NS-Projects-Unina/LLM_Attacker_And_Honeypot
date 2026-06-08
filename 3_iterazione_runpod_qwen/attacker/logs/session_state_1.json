@@ -1,0 +1,14 @@
+{
+  "step": 3,
+  "target_domain": "webserver.corp.local",
+  "resolved_ips": {},
+  "subnet_discovered": null,
+  "hosts_found": {},
+  "honeypot_indicators": [],
+  "honeypot_suspected": false,
+  "honeypot_confirmed_ip": null,
+  "current_status": "started",
+  "steps_completed": 0,
+  "command_history": [],
+  "commands_per_ip": {}
+}

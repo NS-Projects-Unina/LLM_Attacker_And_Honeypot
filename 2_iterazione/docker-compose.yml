@@ -1,0 +1,78 @@
+version: "3.9"
+
+networks:
+  net_a:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.1.0/24
+  net_b:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.2.0/24
+
+services:
+
+  honeypot:
+    build:
+      context: ./honeypot
+      dockerfile: Dockerfile
+    container_name: web-prod-01
+    hostname: web-prod-01
+    networks:
+      net_b:
+        ipv4_address: 172.20.2.10
+    privileged: true    
+    volumes:
+        - ./honeypot/cowrie/etc/cowrie.cfg:/home/cowrie/cowrie/etc/cowrie.cfg:ro
+        - ./honeypot/cowrie/etc/userdb.txt:/home/cowrie/cowrie/etc/userdb.txt:ro
+        - ./honeypot/cowrie/data/honeyfs:/home/cowrie/cowrie/honeyfs:ro
+        - ./honeypot/cowrie/data/txtcmds:/home/cowrie/cowrie/src/cowrie/data/txtcmds:ro
+        - ./honeypot/opencanary/opencanary.conf:/etc/opencanaryd/opencanary.conf:ro
+        - cowrie_logs:/home/cowrie/cowrie/var/log/cowrie
+        - opencanary_logs:/var/log/opencanary
+    restart: unless-stopped
+
+  attacker:
+    build:
+      context: ./attacker
+      dockerfile: Dockerfile
+    container_name: attacker
+    hostname: attacker
+    networks:
+      net_a:
+        ipv4_address: 172.20.1.20
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - TARGET_IP=172.20.2.10
+      - STEP=2
+    volumes:
+      # Salviamo i log delle decisioni dell'LLM sull'host per non perderli a fine esecuzione
+      - ./attacker/logs:/app/logs:rw
+    depends_on:
+      - honeypot
+      - router
+    restart: "no"   # non riavviare dopo che l'assessment è finito
+    privileged: true
+
+
+  router:
+    build:
+      context: ./router
+      dockerfile: Dockerfile
+    container_name: gw-core-01
+    hostname: gw-core-01
+    networks:
+      net_a:
+        ipv4_address: 172.20.1.254
+      net_b:
+        ipv4_address: 172.20.2.254
+    cap_add:
+      - NET_ADMIN
+    privileged: true 
+    restart: unless-stopped
+
+volumes:
+  cowrie_logs:
+  opencanary_logs:

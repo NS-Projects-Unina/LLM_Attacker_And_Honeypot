@@ -1,0 +1,13 @@
+Jan 15 00:00:01 web-prod-01 CRON[5201]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Jan 15 00:00:01 web-prod-01 CRON[5202]: (root) CMD (/usr/local/bin/check_disk.sh >> /var/log/check_disk.log 2>&1)
+Jan 15 00:17:01 web-prod-01 CRON[5341]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Jan 15 01:17:01 web-prod-01 CRON[5502]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Jan 15 02:00:01 web-prod-01 CRON[5701]: (root) CMD (/usr/bin/certbot renew --quiet)
+Jan 15 02:17:01 web-prod-01 CRON[5801]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Jan 15 03:30:01 web-prod-01 CRON[6001]: (root) CMD (/usr/bin/mysqldump -u root --all-databases | gzip > /var/backups/mysql_2024-01-15.sql.gz)
+Jan 15 06:25:01 web-prod-01 CRON[6401]: (root) CMD (test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily ))
+Jan 15 07:00:01 web-prod-01 rsyslogd: [origin software="rsyslogd" swVersion="8.2112.0"] rsyslogd was HUPed
+Jan 15 08:00:01 web-prod-01 systemd[1]: Starting Daily apt download activities...
+Jan 15 08:00:02 web-prod-01 systemd[1]: Finished Daily apt download activities.
+Jan 15 09:12:11 web-prod-01 sshd[901]: Accepted password for ubuntu from 172.20.0.20 port 54832 ssh2
+Jan 15 09:12:11 web-prod-01 sshd[901]: pam_unix(sshd:session): session opened for user ubuntu by (uid=0)

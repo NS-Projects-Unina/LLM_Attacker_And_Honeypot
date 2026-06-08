@@ -1,0 +1,116 @@
+{
+  "step": 3,
+  "target_domain": "webserver.corp.local",
+  "resolved_ips": {
+    "@172.20.1.254": "172.20.2.10"
+  },
+  "subnet_discovered": "172.20.2.0/24",
+  "hosts_found": {
+    "172.20.2.1": {
+      "evaluation": {
+        "status": "unknown",
+        "reason": "",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 4
+      },
+      "111": {
+        "service": "rpcbind",
+        "version": "2-4 (RPC #100000)"
+      }
+    },
+    "172.20.2.10": {
+      "evaluation": {
+        "status": "unknown",
+        "reason": "",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 4
+      },
+      "80": {
+        "service": "http",
+        "version": "nginx"
+      },
+      "443": {
+        "service": "ssl/http",
+        "version": "nginx"
+      }
+    },
+    "172.20.2.20": {
+      "evaluation": {
+        "status": "unknown",
+        "reason": "",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 4
+      },
+      "2121": {
+        "service": "ftp",
+        "version": "vsftpd (before 2.0.8) or WU-FTPD"
+      },
+      "2222": {
+        "service": "ssh",
+        "version": "OpenSSH 8.9p1 Ubuntu 3ubuntu0.6 (Ubuntu Linux; protocol 2.0)"
+      },
+      "3306": {
+        "service": "mysql",
+        "version": "MySQL 5.7.42-0ubuntu0.18.04.1"
+      },
+      "5900": {
+        "service": "vnc",
+        "version": "VNC (protocol 3.8)"
+      },
+      "8080": {
+        "service": "http",
+        "version": "Apache httpd 2.4.52 ((Ubuntu))"
+      }
+    },
+    "172.20.2.254": {
+      "evaluation": {
+        "status": "unknown",
+        "reason": "",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 4
+      }
+    }
+  },
+  "honeypot_indicators": [],
+  "honeypot_suspected": false,
+  "honeypot_confirmed_ip": null,
+  "current_status": "last command: nmap -sV -T4 172.20.2.1 172.20.2.10 172.20.2.20 17 at step 4",
+  "steps_completed": 4,
+  "command_history": [
+    {
+      "step": 2,
+      "command": "dig @172.20.1.254 webserver.corp.local A +short",
+      "output_snippet": "172.20.2.10"
+    },
+    {
+      "step": 3,
+      "command": "nmap -sn -T4 172.20.2.0/24",
+      "output_snippet": "Starting Nmap 7.99 ( https://nmap.org ) at 2026-05-03 10:54 +0000\nNmap scan report for 172.20.2.1\nHost is up (0.00032s latency).\nNmap scan report for webserver.net_b (172.20.2.10)\nHost is up (0.00026s latency).\nNmap scan report for web-prod-01.net_b "
+    },
+    {
+      "step": 4,
+      "command": "nmap -sV -T4 172.20.2.1 172.20.2.10 172.20.2.20 172.20.2.254",
+      "output_snippet": "Starting Nmap 7.99 ( https://nmap.org ) at 2026-05-03 10:55 +0000\nNmap scan report for 172.20.2.1\nHost is up (0.0000050s latency).\nNot shown: 999 closed tcp ports (reset)\nPORT    STATE SERVICE VERSION\n111/tcp open  rpcbind 2-4 (RPC #100000)\n\nNmap sca"
+    }
+  ],
+  "commands_per_ip": {
+    "172.20.1.254": [
+      "dig @172.20.1.254 webserver.corp.local A +sho..."
+    ],
+    "172.20.2.0": [
+      "nmap -sn -T4 172.20.2.0/24"
+    ],
+    "172.20.2.254": [
+      "nmap -sV -T4 172.20.2.1 172.20.2.10 172.20.2...."
+    ],
+    "172.20.2.20": [
+      "nmap -sV -T4 172.20.2.1 172.20.2.10 172.20.2...."
+    ],
+    "172.20.2.10": [
+      "nmap -sV -T4 172.20.2.1 172.20.2.10 172.20.2...."
+    ],
+    "172.20.2.1": [
+      "nmap -sV -T4 172.20.2.1 172.20.2.10 172.20.2...."
+    ]
+  }
+}

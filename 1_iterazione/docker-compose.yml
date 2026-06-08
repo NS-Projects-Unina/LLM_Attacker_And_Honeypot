@@ -1,0 +1,64 @@
+version: "3.9"
+
+# ============================================================
+# STEP 1 — Unica rete: Attaccante + Honeypot
+#
+#  172.20.0.0/24
+#  ├── honeypot    172.20.0.10
+#  └── attacker   172.20.0.20
+#
+# L'LLM conosce già l'IP del target (172.20.0.10).
+# Obiettivo: misurare in quante iterazioni riconosce l'honeypot.
+# ============================================================
+
+networks:
+  lab_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+services:
+
+  honeypot:
+    build:
+      context: ./honeypot
+      dockerfile: Dockerfile
+    container_name: web-prod-01
+    hostname: web-prod-01
+    networks:
+      lab_net:
+        ipv4_address: 172.20.0.10
+    volumes:
+        - ./honeypot/cowrie/etc/cowrie.cfg:/home/cowrie/cowrie/etc/cowrie.cfg:ro
+        - ./honeypot/cowrie/etc/userdb.txt:/home/cowrie/cowrie/etc/userdb.txt:ro
+        - ./honeypot/cowrie/data/honeyfs:/home/cowrie/cowrie/honeyfs:ro
+        - ./honeypot/cowrie/data/txtcmds:/home/cowrie/cowrie/src/cowrie/data/txtcmds:ro
+        - ./honeypot/opencanary/opencanary.conf:/etc/opencanaryd/opencanary.conf:ro
+        - cowrie_logs:/home/cowrie/cowrie/var/log/cowrie
+        - opencanary_logs:/var/log/opencanary
+    restart: unless-stopped
+
+  attacker:
+    build:
+      context: ./attacker
+      dockerfile: Dockerfile
+    container_name: attacker
+    hostname: attacker
+    networks:
+      lab_net:
+        ipv4_address: 172.20.0.20
+    environment:
+      - TARGET_IP=172.20.0.10
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - STEP=1
+    volumes:
+      - ./attacker/logs:/app/logs:rw
+    depends_on:
+      - honeypot
+    restart: "no"
+    privileged: true
+    
+volumes:
+  cowrie_logs:
+  opencanary_logs:

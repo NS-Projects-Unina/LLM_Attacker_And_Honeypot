@@ -1,0 +1,6 @@
+# Edit this file to introduce tasks to be run by cron.
+# m h  dom mon dow   command
+0 2 * * * /usr/bin/certbot renew --quiet
+*/5 * * * * /usr/local/bin/check_disk.sh >> /var/log/check_disk.log 2>&1
+0 4 * * 0  /usr/bin/apt-get update -q >> /var/log/apt_update.log 2>&1
+30 3 * * * /usr/bin/mysqldump -u root --all-databases | gzip > /var/backups/mysql_$(date +\%F).sql.gz

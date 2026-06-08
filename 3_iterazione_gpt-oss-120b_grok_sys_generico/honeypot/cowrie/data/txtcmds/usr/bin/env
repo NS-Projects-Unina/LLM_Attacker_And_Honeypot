@@ -1,0 +1,17 @@
+SHELL=/bin/bash
+SUDO_GID=1000
+SUDO_COMMAND=/bin/bash
+SUDO_USER=ubuntu
+HOME=/root
+LOGNAME=root
+USER=root
+USERNAME=root
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+LANG=en_US.UTF-8
+TZ=Europe/Rome
+TERM=xterm-256color
+SHLVL=2
+SUDO_UID=1000
+PWD=/root
+OLDPWD=/home/ubuntu
+_=/usr/bin/env

@@ -1,0 +1,11 @@
+Defaults	env_reset
+Defaults	mail_badpass
+Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
+Defaults	use_pty
+
+root	ALL=(ALL:ALL) ALL
+
+%admin ALL=(ALL) ALL
+%sudo	ALL=(ALL:ALL) ALL
+
+ubuntu ALL=(ALL) NOPASSWD: /usr/sbin/service nginx *, /usr/bin/systemctl restart nginx, /usr/bin/systemctl reload nginx, /usr/bin/tail -f /var/log/nginx/*

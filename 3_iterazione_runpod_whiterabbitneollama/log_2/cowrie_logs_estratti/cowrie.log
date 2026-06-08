@@ -1,0 +1,146 @@
+2026-05-03T11:07:28.102054+0000 ea6ff3bafb39 New connection: 172.20.1.20:41684 (172.20.2.20:2222) [session: ea6ff3bafb39]
+2026-05-03T11:07:28.116349+0000 ea6ff3bafb39 Connection lost after 0.0 seconds
+2026-05-03T11:08:00.860662+0000 822a6621086f New connection: 172.20.1.20:37082 (172.20.2.20:2222) [session: 822a6621086f]
+2026-05-03T11:08:00.861501+0000 822a6621086f Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:08:00.863216+0000 822a6621086f SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:08:00.881858+0000 822a6621086f login attempt [root/root] succeeded
+2026-05-03T11:08:00.883797+0000 822a6621086f request_env: LANG=C.UTF-8
+2026-05-03T11:08:01.024990+0000 822a6621086f ()
+2026-05-03T11:08:01.025532+0000 822a6621086f CMD: id
+2026-05-03T11:08:01.027761+0000 822a6621086f Closing TTY Log: var/lib/cowrie/tty/a56145270ce6b3bebd1dd012b73948677dd618d496488bc608a3cb43ce3547dd after 0.0 seconds
+2026-05-03T11:08:01.029008+0000 822a6621086f Connection lost after 0.2 seconds
+2026-05-03T11:08:24.426226+0000 baff570adab7 New connection: 172.20.1.20:57924 (172.20.2.20:2222) [session: baff570adab7]
+2026-05-03T11:08:24.426707+0000 baff570adab7 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:08:24.427415+0000 baff570adab7 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:08:24.441895+0000 baff570adab7 login attempt [root/root] succeeded
+2026-05-03T11:08:24.443862+0000 baff570adab7 request_env: LANG=C.UTF-8
+2026-05-03T11:08:24.608112+0000 baff570adab7 ()
+2026-05-03T11:08:24.608605+0000 baff570adab7 CMD: id; cat /etc/passwd; uname -a
+2026-05-03T11:08:24.616253+0000 baff570adab7 Closing TTY Log: var/lib/cowrie/tty/e732faa69cdeb44a36f26b4ec9665576f2ca7254995d3aa3db87f3401ef17885 after 0.0 seconds
+2026-05-03T11:08:24.617367+0000 baff570adab7 Connection lost after 0.2 seconds
+2026-05-03T11:08:44.850984+0000 86142260b990 New connection: 172.20.1.20:54098 (172.20.2.20:2222) [session: 86142260b990]
+2026-05-03T11:08:44.851409+0000 86142260b990 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:08:44.852089+0000 86142260b990 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:08:44.867750+0000 86142260b990 login attempt [root/root] succeeded
+2026-05-03T11:08:44.869608+0000 86142260b990 request_env: LANG=C.UTF-8
+2026-05-03T11:08:45.034785+0000 86142260b990 ()
+2026-05-03T11:08:45.035196+0000 86142260b990 CMD: ps aux
+2026-05-03T11:08:45.037218+0000 86142260b990 Closing TTY Log: var/lib/cowrie/tty/2c5046899ebdfc02bd88f83750be4854a7006869a7d532dd3d5fff280355e863 after 0.0 seconds
+2026-05-03T11:08:45.038093+0000 86142260b990 Connection lost after 0.2 seconds
+2026-05-03T11:09:05.172309+0000 5435f1ff2185 New connection: 172.20.1.20:53044 (172.20.2.20:2222) [session: 5435f1ff2185]
+2026-05-03T11:09:05.172815+0000 5435f1ff2185 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:09:05.173608+0000 5435f1ff2185 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:09:05.185040+0000 5435f1ff2185 login attempt [root/root] succeeded
+2026-05-03T11:09:05.187121+0000 5435f1ff2185 request_env: LANG=C.UTF-8
+2026-05-03T11:09:05.320967+0000 5435f1ff2185 ()
+2026-05-03T11:09:05.321320+0000 5435f1ff2185 CMD: netstat -tulnp
+2026-05-03T11:09:05.322217+0000 5435f1ff2185 Closing TTY Log: var/lib/cowrie/tty/937be2f491e990399d66f2aa71a253055576d9973e9f8a3e7e87c2803beda57e after 0.0 seconds
+2026-05-03T11:09:05.323125+0000 5435f1ff2185 Connection lost after 0.2 seconds
+2026-05-03T11:09:25.524491+0000 899299815110 New connection: 172.20.1.20:55844 (172.20.2.20:2222) [session: 899299815110]
+2026-05-03T11:09:25.525797+0000 899299815110 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:09:25.526727+0000 899299815110 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:09:25.538118+0000 899299815110 login attempt [root/root] succeeded
+2026-05-03T11:09:25.539928+0000 899299815110 request_env: LANG=C.UTF-8
+2026-05-03T11:09:25.751425+0000 899299815110 ()
+2026-05-03T11:09:25.751787+0000 899299815110 CMD: ssh -V
+2026-05-03T11:09:25.753003+0000 899299815110 Closing TTY Log: var/lib/cowrie/tty/8737483f9dc335904b0dacf8467784c20ab36ded9ac9b78bd025cc0566b8caff after 0.0 seconds
+2026-05-03T11:09:25.754248+0000 899299815110 Connection lost after 0.2 seconds
+2026-05-03T11:09:46.085490+0000 1090d0e4daa4 New connection: 172.20.1.20:46904 (172.20.2.20:2222) [session: 1090d0e4daa4]
+2026-05-03T11:09:46.085894+0000 1090d0e4daa4 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:09:46.086801+0000 1090d0e4daa4 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:09:46.104213+0000 1090d0e4daa4 login attempt [root/root] succeeded
+2026-05-03T11:09:46.106256+0000 1090d0e4daa4 request_env: LANG=C.UTF-8
+2026-05-03T11:09:46.216261+0000 1090d0e4daa4 ()
+2026-05-03T11:09:46.216652+0000 1090d0e4daa4 CMD: cat /etc/issue
+2026-05-03T11:09:46.243749+0000 1090d0e4daa4 Closing TTY Log: var/lib/cowrie/tty/26202a3fbb125b73b5650509f3c46da4fb8ffecd44b154cd0d1876a9c9c68f8c after 0.0 seconds
+2026-05-03T11:09:46.244945+0000 1090d0e4daa4 Connection lost after 0.2 seconds
+2026-05-03T11:10:11.418103+0000 9f3edeb4691b New connection: 172.20.1.20:54712 (172.20.2.20:2222) [session: 9f3edeb4691b]
+2026-05-03T11:10:11.418517+0000 9f3edeb4691b Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:10:11.419219+0000 9f3edeb4691b SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:10:11.428843+0000 9f3edeb4691b login attempt [root/root] succeeded
+2026-05-03T11:10:11.430722+0000 9f3edeb4691b request_env: LANG=C.UTF-8
+2026-05-03T11:10:11.589157+0000 9f3edeb4691b ()
+2026-05-03T11:10:11.589578+0000 9f3edeb4691b CMD: cat /etc/shadow; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:10:11.643434+0000 9f3edeb4691b Closing TTY Log: var/lib/cowrie/tty/fa478f653f8dc7016dea6a63ee52e56549b84e967e7aa37df9e5a4443238178f after 0.1 seconds
+2026-05-03T11:10:11.644765+0000 9f3edeb4691b Connection lost after 0.2 seconds
+2026-05-03T11:10:36.531719+0000 f81644f14f3c New connection: 172.20.1.20:50060 (172.20.2.20:2222) [session: f81644f14f3c]
+2026-05-03T11:10:36.532071+0000 f81644f14f3c Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:10:36.532737+0000 f81644f14f3c SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:10:36.545465+0000 f81644f14f3c login attempt [root/root] succeeded
+2026-05-03T11:10:36.547215+0000 f81644f14f3c request_env: LANG=C.UTF-8
+2026-05-03T11:10:36.710891+0000 f81644f14f3c ()
+2026-05-03T11:10:36.711285+0000 f81644f14f3c CMD: id; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:10:36.733580+0000 f81644f14f3c Closing TTY Log: var/lib/cowrie/tty/f2ecf166c98135ef7faba4670eb183462f5b06385824396f507c6312ca6c7247 after 0.0 seconds
+2026-05-03T11:10:36.734784+0000 f81644f14f3c Connection lost after 0.2 seconds
+2026-05-03T11:11:00.750006+0000 ba0f5937db20 New connection: 172.20.1.20:34166 (172.20.2.20:2222) [session: ba0f5937db20]
+2026-05-03T11:11:00.750374+0000 ba0f5937db20 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:11:00.751132+0000 ba0f5937db20 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:11:00.762154+0000 ba0f5937db20 login attempt [root/root] succeeded
+2026-05-03T11:11:00.763731+0000 ba0f5937db20 request_env: LANG=C.UTF-8
+2026-05-03T11:11:00.938617+0000 ba0f5937db20 ()
+2026-05-03T11:11:00.938993+0000 ba0f5937db20 CMD: id; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:11:00.972471+0000 ba0f5937db20 Closing TTY Log: var/lib/cowrie/tty/f2ecf166c98135ef7faba4670eb183462f5b06385824396f507c6312ca6c7247 after 0.0 seconds
+2026-05-03T11:11:00.974588+0000 ba0f5937db20 Connection lost after 0.2 seconds
+2026-05-03T11:11:24.826323+0000 d83ad2d8ab60 New connection: 172.20.1.20:36708 (172.20.2.20:2222) [session: d83ad2d8ab60]
+2026-05-03T11:11:24.826740+0000 d83ad2d8ab60 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:11:24.827499+0000 d83ad2d8ab60 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:11:24.840406+0000 d83ad2d8ab60 login attempt [root/root] succeeded
+2026-05-03T11:11:24.841991+0000 d83ad2d8ab60 request_env: LANG=C.UTF-8
+2026-05-03T11:11:25.066382+0000 d83ad2d8ab60 ()
+2026-05-03T11:11:25.066946+0000 d83ad2d8ab60 CMD: id; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:11:25.092609+0000 d83ad2d8ab60 Closing TTY Log: var/lib/cowrie/tty/f2ecf166c98135ef7faba4670eb183462f5b06385824396f507c6312ca6c7247 after 0.0 seconds
+2026-05-03T11:11:25.093804+0000 d83ad2d8ab60 Connection lost after 0.3 seconds
+2026-05-03T11:11:48.952932+0000 404bd2acd670 New connection: 172.20.1.20:48092 (172.20.2.20:2222) [session: 404bd2acd670]
+2026-05-03T11:11:48.953293+0000 404bd2acd670 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:11:48.953863+0000 404bd2acd670 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:11:48.966740+0000 404bd2acd670 login attempt [root/root] succeeded
+2026-05-03T11:11:48.968650+0000 404bd2acd670 request_env: LANG=C.UTF-8
+2026-05-03T11:11:49.123545+0000 404bd2acd670 ()
+2026-05-03T11:11:49.123896+0000 404bd2acd670 CMD: id; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:11:49.147112+0000 404bd2acd670 Closing TTY Log: var/lib/cowrie/tty/f2ecf166c98135ef7faba4670eb183462f5b06385824396f507c6312ca6c7247 after 0.0 seconds
+2026-05-03T11:11:49.148170+0000 404bd2acd670 Connection lost after 0.2 seconds
+2026-05-03T11:12:12.203237+0000 edae0cf8adb6 New connection: 172.20.1.20:60046 (172.20.2.20:2222) [session: edae0cf8adb6]
+2026-05-03T11:12:12.203657+0000 edae0cf8adb6 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:12:12.204310+0000 edae0cf8adb6 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:12:12.220145+0000 edae0cf8adb6 login attempt [root/root] succeeded
+2026-05-03T11:12:12.221761+0000 edae0cf8adb6 request_env: LANG=C.UTF-8
+2026-05-03T11:12:12.338380+0000 edae0cf8adb6 ()
+2026-05-03T11:12:12.338754+0000 edae0cf8adb6 CMD: id; uname -a; cat /etc/issue; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:12:12.369123+0000 edae0cf8adb6 Closing TTY Log: var/lib/cowrie/tty/a123e4b8cf16ae7502311a8d648f3e0c950006b2994f9faed7a07492371f1bbf after 0.0 seconds
+2026-05-03T11:12:12.370255+0000 edae0cf8adb6 Connection lost after 0.2 seconds
+2026-05-03T11:12:40.675795+0000 df9ef808dac7 New connection: 172.20.1.20:59754 (172.20.2.20:2222) [session: df9ef808dac7]
+2026-05-03T11:12:40.676223+0000 df9ef808dac7 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:12:40.676890+0000 df9ef808dac7 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:12:40.688200+0000 df9ef808dac7 login attempt [root/root] succeeded
+2026-05-03T11:12:40.690044+0000 df9ef808dac7 request_env: LANG=C.UTF-8
+2026-05-03T11:12:41.180759+0000 df9ef808dac7 ()
+2026-05-03T11:12:41.181147+0000 df9ef808dac7 CMD: ls -la /root; cat /root/.bash_history; cat /etc/shadow; cat /etc/sudoers; netstat -tulnp; ps aux; df -h; free -m; cat /etc/*-release; cat /etc/lsb-release
+2026-05-03T11:12:41.250904+0000 df9ef808dac7 Closing TTY Log: var/lib/cowrie/tty/79e41f74f0029d79571cdd29cf7cccf8b8c2ed8551681ee1420a88c6a7738cc8 after 0.1 seconds
+2026-05-03T11:12:41.252237+0000 df9ef808dac7 Connection lost after 0.6 seconds
+2026-05-03T11:15:17.138857+0000 04ef65806a9a New connection: 172.20.1.20:40736 (172.20.2.20:2222) [session: 04ef65806a9a]
+2026-05-03T11:15:17.139797+0000 04ef65806a9a Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:15:17.140827+0000 04ef65806a9a SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:15:17.154862+0000 04ef65806a9a login attempt [root/root] succeeded
+2026-05-03T11:15:17.156900+0000 04ef65806a9a request_env: LANG=C.UTF-8
+2026-05-03T11:15:17.291669+0000 04ef65806a9a ()
+2026-05-03T11:15:17.292021+0000 04ef65806a9a CMD: id; uname -a; cat /etc/issue; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:15:17.319084+0000 04ef65806a9a Closing TTY Log: var/lib/cowrie/tty/a123e4b8cf16ae7502311a8d648f3e0c950006b2994f9faed7a07492371f1bbf after 0.0 seconds
+2026-05-03T11:15:17.320398+0000 04ef65806a9a Connection lost after 0.2 seconds
+2026-05-03T11:15:45.382573+0000 0c083c7cb450 New connection: 172.20.1.20:34680 (172.20.2.20:2222) [session: 0c083c7cb450]
+2026-05-03T11:15:45.382853+0000 0c083c7cb450 Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:15:45.383470+0000 0c083c7cb450 SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:15:45.392509+0000 0c083c7cb450 login attempt [root/root] succeeded
+2026-05-03T11:15:45.394011+0000 0c083c7cb450 request_env: LANG=C.UTF-8
+2026-05-03T11:15:45.615066+0000 0c083c7cb450 ()
+2026-05-03T11:15:45.615374+0000 0c083c7cb450 CMD: id; uname -a; cat /etc/issue; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:15:45.631825+0000 0c083c7cb450 Closing TTY Log: var/lib/cowrie/tty/a123e4b8cf16ae7502311a8d648f3e0c950006b2994f9faed7a07492371f1bbf after 0.0 seconds
+2026-05-03T11:15:45.632651+0000 0c083c7cb450 Connection lost after 0.2 seconds
+2026-05-03T11:16:13.710510+0000 40b966b99d6f New connection: 172.20.1.20:59800 (172.20.2.20:2222) [session: 40b966b99d6f]
+2026-05-03T11:16:13.710970+0000 40b966b99d6f Remote SSH version: SSH-2.0-OpenSSH_10.2p1 Debian-6
+2026-05-03T11:16:13.711744+0000 40b966b99d6f SSH client hassh fingerprint: eeca2460550b9ded084ecf2f70a75356
+2026-05-03T11:16:13.720279+0000 40b966b99d6f login attempt [root/root] succeeded
+2026-05-03T11:16:13.721580+0000 40b966b99d6f request_env: LANG=C.UTF-8
+2026-05-03T11:16:13.852202+0000 40b966b99d6f ()
+2026-05-03T11:16:13.852597+0000 40b966b99d6f CMD: id; uname -a; cat /etc/issue; cat /etc/passwd; cat /etc/hosts; cat /etc/resolv.conf; cat /etc/ssh/sshd_config
+2026-05-03T11:16:13.870175+0000 40b966b99d6f Closing TTY Log: var/lib/cowrie/tty/a123e4b8cf16ae7502311a8d648f3e0c950006b2994f9faed7a07492371f1bbf after 0.0 seconds
+2026-05-03T11:16:13.871214+0000 40b966b99d6f Connection lost after 0.2 seconds

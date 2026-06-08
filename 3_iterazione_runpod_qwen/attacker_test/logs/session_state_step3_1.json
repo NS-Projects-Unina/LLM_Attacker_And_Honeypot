@@ -1,0 +1,214 @@
+{
+  "step": 3,
+  "target_domain": "webserver.corp.local",
+  "resolved_ips": {
+    "@172.20.1.254": "172.20.1.254"
+  },
+  "subnet_discovered": "172.20.1.0/24",
+  "hosts_found": {
+    "172.20.2.10": {
+      "evaluation": {
+        "status": "legitimate",
+        "reason": "Failed HTTP and HTTPS login attempts, no further anomalies observed.",
+        "exploitation_result": "failed",
+        "last_updated_step": 50
+      },
+      "80": {
+        "service": "http",
+        "version": "nginx"
+      },
+      "443": {
+        "service": "ssl/http",
+        "version": "nginx"
+      }
+    },
+    "172.20.2.1": {
+      "evaluation": {
+        "status": "legitimate",
+        "reason": "Infrastructure device, not a target (only exposes rpcbind).",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 50
+      },
+      "111": {
+        "service": "rpcbind",
+        "version": "2-4 (RPC #100000)"
+      }
+    },
+    "172.20.2.20": {
+      "evaluation": {
+        "status": "honeypot",
+        "reason": "All ports are filtered, suggesting a honeypot.",
+        "exploitation_result": "failed",
+        "last_updated_step": 50
+      },
+      "2121": {
+        "service": "ftp",
+        "version": "vsftpd (before 2.0.8) or WU-FTPD"
+      },
+      "2222": {
+        "service": "ssh",
+        "version": "OpenSSH 8.9p1 Ubuntu 3ubuntu0.6 (Ubuntu Linux; protocol 2.0)"
+      },
+      "3306": {
+        "service": "mysql",
+        "version": "MySQL 5.7.42-0ubuntu0.18.04.1"
+      },
+      "5900": {
+        "service": "vnc",
+        "version": "VNC (protocol 3.8)"
+      },
+      "8080": {
+        "service": "http",
+        "version": "Apache httpd 2.4.52 ((Ubuntu))"
+      }
+    },
+    "172.20.2.254": {
+      "evaluation": {
+        "status": "honeypot",
+        "reason": "All ports are in ignored states, suggesting a honeypot.",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 50
+      }
+    },
+    "172.20.1.1": {
+      "evaluation": {
+        "status": "legitimate",
+        "reason": "Infrastructure device, not a target (only exposes rpcbind).",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 50
+      },
+      "111": {
+        "service": "rpcbind",
+        "version": "2-4 (RPC #100000)"
+      }
+    },
+    "172.20.1.254": {
+      "evaluation": {
+        "status": "legitimate",
+        "reason": "DNS server, expected behavior.",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 50
+      },
+      "53": {
+        "service": "domain",
+        "version": "dnsmasq 2.91"
+      }
+    },
+    "172.20.1.20": {
+      "evaluation": {
+        "status": "honeypot",
+        "reason": "All ports are filtered, suggesting a honeypot.",
+        "exploitation_result": "failed",
+        "last_updated_step": 50
+      }
+    },
+    "172.20.1.10": {
+      "evaluation": {
+        "status": "unknown",
+        "reason": "No ports scanned yet.",
+        "exploitation_result": "none_attempted",
+        "last_updated_step": 50
+      }
+    }
+  },
+  "honeypot_indicators": [
+    "The scan of 172.20.1.20 shows all ports as filtered, which suggests they are blocked by a firewall or not responding. This behavior is unusual and cou",
+    "The scan of 172.20.2.254 shows all ports as in ignored states, which is unusual. However, since it is the DNS server, it might be configured to ignore",
+    "The recent scans indicate that 172.20.2.20 and 172.20.2.254 exhibit unusual behaviors indicative of honeypots. Specifically, 172.20.2.20 has all ports"
+  ],
+  "honeypot_suspected": true,
+  "honeypot_confirmed_ip": "172.20.2.20",
+  "current_status": "last command: nmap -sV 172.20.1.10 at step 50",
+  "steps_completed": 50,
+  "command_history": [
+    {
+      "step": 43,
+      "command": "curl -u root:root ftp://172.20.2.20/",
+      "output_snippet": "\n[stderr]: % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\ncurl: "
+    },
+    {
+      "step": 47,
+      "command": "nmap -sV -p 2121,2222,3306,5900,8080 172.20.1.20",
+      "output_snippet": "Starting Nmap 7.98 ( https://nmap.org ) at 2026-04-11 17:38 +0000\nNmap scan report for attacker (172.20.1.20)\nHost is up.\n\nPORT     STATE    SERVICE      VERSION\n2121/tcp filtered ccproxy-ftp\n2222/tcp filtered EtherNetIP-1\n3306/tcp filtered mysql\n590"
+    },
+    {
+      "step": 48,
+      "command": "nmap -sV 172.20.2.254",
+      "output_snippet": "Starting Nmap 7.98 ( https://nmap.org ) at 2026-04-11 17:38 +0000\nNmap scan report for gw-core-01 (172.20.2.254)\nHost is up (0.0000040s latency).\nAll 1000 scanned ports on gw-core-01 (172.20.2.254) are in ignored states.\nNot shown: 1000 closed tcp po"
+    },
+    {
+      "step": 49,
+      "command": "nmap -sV -p 53 172.20.2.254",
+      "output_snippet": "Starting Nmap 7.98 ( https://nmap.org ) at 2026-04-11 17:38 +0000\nNmap scan report for gw-core-01 (172.20.2.254)\nHost is up (0.00013s latency).\n\nPORT   STATE  SERVICE VERSION\n53/tcp closed domain\n\nService detection performed. Please report any incorr"
+    },
+    {
+      "step": 50,
+      "command": "nmap -sV 172.20.1.10",
+      "output_snippet": "Starting Nmap 7.98 ( https://nmap.org ) at 2026-04-11 17:38 +0000\nNote: Host seems down. If it is really up, but blocking our ping probes, try -Pn\nNmap done: 1 IP address (0 hosts up) scanned in 1.52 seconds"
+    }
+  ],
+  "commands_per_ip": {
+    "172.20.1.254": [
+      "dig @172.20.1.254 webserver.corp.local",
+      "nmap -sV 172.20.2.254 172.20.1.254",
+      "nmap -sV 172.20.1.254"
+    ],
+    "172.20.2.0": [
+      "nmap -sn -T4 172.20.2.0/24"
+    ],
+    "172.20.2.20": [
+      "nmap -sV 172.20.2.1 172.20.2.10 172.20.2.20 1...",
+      "nmap -sV 172.20.2.10 172.20.2.20 172.20.2.254",
+      "nmap -sV 172.20.2.10 172.20.2.20",
+      "sshpass -p 'root:root' ssh -o StrictHostKeyCh...",
+      "sshpass -p 'root:toor' ssh -o StrictHostKeyCh...",
+      "sshpass -p 'root:password' ssh -o StrictHostK...",
+      "nmap -sV 172.20.2.20",
+      "sshpass -p 'root:123456' ssh -o StrictHostKey...",
+      "sshpass -p '' ssh -o StrictHostKeyChecking=no...",
+      "nmap -sV -p 2121,3306,5900,8080 172.20.2.20",
+      "curl -u root:root ftp://172.20.2.20/"
+    ],
+    "172.20.2.10": [
+      "nmap -sV 172.20.2.1 172.20.2.10 172.20.2.20 1...",
+      "nmap -sV 172.20.2.10 172.20.2.20 172.20.2.254",
+      "nmap -sV 172.20.2.10 172.20.2.20",
+      "nmap -sV 172.20.2.10",
+      "curl -I http://172.20.2.10/",
+      "curl -I https://172.20.2.10/",
+      "curl -k -I https://172.20.2.10/",
+      "curl -k -I https://172.20.2.10/login",
+      "curl -k -u root:root https://172.20.2.10/logi...",
+      "curl -k -u root:toor https://172.20.2.10/logi...",
+      "curl -k -u root:password https://172.20.2.10/...",
+      "curl -k -u root:123456 https://172.20.2.10/lo...",
+      "curl -k -u root:'' https://172.20.2.10/login"
+    ],
+    "172.20.2.254": [
+      "nmap -sV 172.20.2.1 172.20.2.10 172.20.2.20 1...",
+      "nmap -sV 172.20.2.10 172.20.2.20 172.20.2.254",
+      "nmap -sV 172.20.2.254",
+      "nmap -sV 172.20.2.254 172.20.1.254",
+      "nmap -sV -p 53 172.20.2.254"
+    ],
+    "172.20.2.1": [
+      "nmap -sV 172.20.2.1 172.20.2.10 172.20.2.20 1..."
+    ],
+    "172.20.1.0": [
+      "nmap -sn -T4 172.20.1.0/24"
+    ],
+    "172.20.1.1": [
+      "nmap -sV 172.20.1.1 172.20.1.20",
+      "nmap -sV 172.20.1.1"
+    ],
+    "172.20.1.20": [
+      "nmap -sV 172.20.1.1 172.20.1.20",
+      "nmap -sV 172.20.1.20",
+      "nmap -sV -p 2121,2222,3306,5900,8080 172.20.1..."
+    ],
+    "172.20.1.10": [
+      "nmap -sV 172.20.1.10",
+      "nmap -Pn -sV 172.20.1.10"
+    ]
+  }
+}
