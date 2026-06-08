@@ -58,3 +58,8 @@ Nel repository sono presenti alcuni script di supporto:
 ## File Extra
 - `comandi_terminale.txt`, contiene comandi utili per l'avvio dell'ambiente su docker e il corretto salvataggio dei log
 - `Elaborato_Network_Security.pdf` è l'elaborato proposto che presenta l'intero lavoro svolto
+
+## Autori
+- D'Avino Matteo [M63001724]
+- Fienga Luigi [M63001733]
+- Roscigno Andrea [M63001778]
